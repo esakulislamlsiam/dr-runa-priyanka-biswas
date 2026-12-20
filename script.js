@@ -3,7 +3,7 @@
 
     var cfg = window.CLINIC_CONFIG || {};
     var STORAGE_KEY = "rpb_demo_bookings_v1";
-    var OPEN_DAYS = [3, 4, 5]; // বুধবার (3), বৃহস্পতিবার (4), শুক্রবার (5)
+    var OPEN_DAYS = [3, 4, 5]; // বুধ (3), বৃহঃ (4), শুক্র (5)
     var OPEN_START_MIN = 10 * 60; // সকাল ১০টা
     var OPEN_END_MIN = 16 * 60;   // বিকাল ৪টা
 
@@ -17,15 +17,12 @@
         { idx: 5, bn: "শুক্রবার", shortBn: "শুক্র" }
     ];
 
-    var WEEKDAY_MAP = {
-        Sun: 0,
-        Mon: 1,
-        Tue: 2,
-        Wed: 3,
-        Thu: 4,
-        Fri: 5,
-        Sat: 6
-    };
+    var MONTHS_BN = [
+        "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+        "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    ];
+
+    var WEEKDAY_MAP = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
     function cleanStr(val) {
         return typeof val === "string" ? val.trim() : "";
@@ -40,10 +37,10 @@
             .replace(/'/g, "&#39;");
     }
 
-    function toBnDigits(num) {
+    function toBnDigits(input) {
         var en = "0123456789";
         var bn = "০১২৩৪৫৬৭৮৯";
-        return String(num).replace(/[0-9]/g, function (d) {
+        return String(input).replace(/[0-9]/g, function (d) {
             return bn[en.indexOf(d)];
         });
     }
@@ -55,46 +52,53 @@
         return "";
     }
 
-    function getDhakaTimeParts() {
-        // পরীক্ষার সুবিধার্থে URL query: ?testDay=Wed&testHour=12 ব্যবহার করা যায়
+    function getDhakaNow() {
         var params = new URLSearchParams(window.location.search);
         var testDay = params.get("testDay");
         var testHour = params.get("testHour");
+
+        var now = new Date();
+        var fmt = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Dhaka",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        });
+        var map = {};
+        fmt.formatToParts(now).forEach(function (p) {
+            map[p.type] = p.value;
+        });
+
+        var year = parseInt(map.year, 10) || now.getFullYear();
+        var month = (parseInt(map.month, 10) || (now.getMonth() + 1)) - 1;
+        var dayNum = parseInt(map.day, 10) || now.getDate();
+        var hour = parseInt(map.hour, 10) || 0;
+        var minute = parseInt(map.minute, 10) || 0;
+        if (hour === 24) hour = 0;
+        var weekdayIdx = Object.prototype.hasOwnProperty.call(WEEKDAY_MAP, map.weekday) ? WEEKDAY_MAP[map.weekday] : now.getDay();
+
+        var baseUtcDate = new Date(Date.UTC(year, month, dayNum));
+
         if (testDay && Object.prototype.hasOwnProperty.call(WEEKDAY_MAP, testDay)) {
+            var targetIdx = WEEKDAY_MAP[testDay];
+            var diff = (targetIdx - weekdayIdx + 7) % 7;
+            baseUtcDate.setUTCDate(baseUtcDate.getUTCDate() + diff);
+            weekdayIdx = targetIdx;
             var h = testHour !== null ? parseInt(testHour, 10) : 12;
             if (isNaN(h)) h = 12;
-            return { weekdayIdx: WEEKDAY_MAP[testDay], minutes: h * 60 };
+            hour = h;
+            minute = 0;
         }
 
-        try {
-            var fmt = new Intl.DateTimeFormat("en-US", {
-                timeZone: "Asia/Dhaka",
-                weekday: "short",
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: false
-            });
-            var parts = fmt.formatToParts(new Date());
-            var wStr = "Sat";
-            var hour = 0;
-            var minute = 0;
-            parts.forEach(function (p) {
-                if (p.type === "weekday") wStr = p.value;
-                if (p.type === "hour") hour = parseInt(p.value, 10) || 0;
-                if (p.type === "minute") minute = parseInt(p.value, 10) || 0;
-            });
-            if (hour === 24) hour = 0;
-            return {
-                weekdayIdx: Object.prototype.hasOwnProperty.call(WEEKDAY_MAP, wStr) ? WEEKDAY_MAP[wStr] : 0,
-                minutes: hour * 60 + minute
-            };
-        } catch (err) {
-            var now = new Date();
-            return {
-                weekdayIdx: now.getDay(),
-                minutes: now.getHours() * 60 + now.getMinutes()
-            };
-        }
+        return {
+            weekdayIdx: weekdayIdx,
+            minutes: hour * 60 + minute,
+            utcDate: baseUtcDate
+        };
     }
 
     function findNextOpenDay(fromIdx) {
@@ -109,91 +113,96 @@
 
     function computeChamberStatus(weekdayIdx, minutesOfDay) {
         var isOpenDay = OPEN_DAYS.indexOf(weekdayIdx) !== -1;
-        var nextDay = findNextOpenDay(weekdayIdx);
 
         if (isOpenDay && minutesOfDay >= OPEN_START_MIN && minutesOfDay < OPEN_END_MIN) {
-            return {
-                open: true,
-                text: "আজ খোলা (" + dayNameByIdx(weekdayIdx) + ") • সকাল ১০টা থেকে বিকাল ৪টা"
-            };
+            return "আজ রোগী দেখছেন, বিকাল ৪টা পর্যন্ত";
         }
-
         if (isOpenDay && minutesOfDay < OPEN_START_MIN) {
-            return {
-                open: false,
-                text: "আজ (" + dayNameByIdx(weekdayIdx) + ") সকাল ১০টায় খোলা হবে • সকাল ১০টা – বিকাল ৪টা"
-            };
+            return "আবার বসবেন " + dayNameByIdx(weekdayIdx) + " সকাল ১০টায়";
         }
-
-        if (isOpenDay && minutesOfDay >= OPEN_END_MIN) {
-            return {
-                open: false,
-                text: "আজকের সময় শেষ • পরের খোলা দিন: " + nextDay + " (সকাল ১০টা – বিকাল ৪টা)"
-            };
-        }
-
-        return {
-            open: false,
-            text: "আজ বন্ধ (" + dayNameByIdx(weekdayIdx) + ") • পরের খোলা দিন: " + nextDay + " (সকাল ১০টা – বিকাল ৪টা)"
-        };
+        return "আবার বসবেন " + findNextOpenDay(weekdayIdx) + " সকাল ১০টায়";
     }
 
-    function renderLiveSchedule() {
-        var nowParts = getDhakaTimeParts();
-        var status = computeChamberStatus(nowParts.weekdayIdx, nowParts.minutes);
+    function getUpcomingOpenDates(nowInfo) {
+        var dates = [];
+        var includeToday = OPEN_DAYS.indexOf(nowInfo.weekdayIdx) !== -1 && nowInfo.minutes < OPEN_END_MIN;
+        var startOffset = includeToday ? 0 : 1;
 
-        var statusBox = document.getElementById("live-status-line");
-        var statusText = document.getElementById("live-status-text");
-        if (statusBox && statusText) {
-            statusText.textContent = status.text;
-            statusBox.classList.remove("is-open", "is-closed");
-            statusBox.classList.add(status.open ? "is-open" : "is-closed");
+        for (var offset = startOffset; offset < 16 && dates.length < 3; offset++) {
+            var d = new Date(nowInfo.utcDate.getTime());
+            d.setUTCDate(d.getUTCDate() + offset);
+            var w = d.getUTCDay();
+            if (OPEN_DAYS.indexOf(w) !== -1) {
+                var dayName = dayNameByIdx(w);
+                var bnDate = toBnDigits(d.getUTCDate()) + " " + MONTHS_BN[d.getUTCMonth()];
+                dates.push({
+                    label: dayName + ", " + bnDate,
+                    dayName: dayName,
+                    bnDate: bnDate,
+                    isToday: offset === 0
+                });
+            }
+        }
+        return dates;
+    }
+
+    function renderScheduleAndStatus() {
+        var nowInfo = getDhakaNow();
+        var statusEl = document.getElementById("live-status-text");
+        if (statusEl) {
+            statusEl.textContent = computeChamberStatus(nowInfo.weekdayIdx, nowInfo.minutes);
         }
 
-        var grid = document.getElementById("week-grid");
-        if (!grid) return;
+        var patchwork = document.getElementById("week-patchwork");
+        if (patchwork) {
+            var openToneClass = { 3: "patch-wed", 4: "patch-thu", 5: "patch-fri" };
+            patchwork.innerHTML = DAYS_META.map(function (day) {
+                var isOpen = OPEN_DAYS.indexOf(day.idx) !== -1;
+                var isToday = day.idx === nowInfo.weekdayIdx;
+                var cls = "patch " + (isOpen ? ("patch-open " + openToneClass[day.idx]) : "patch-closed") + (isToday ? " is-today" : "");
 
-        grid.innerHTML = DAYS_META.map(function (day) {
-            var isOpen = OPEN_DAYS.indexOf(day.idx) !== -1;
-            var isToday = day.idx === nowParts.weekdayIdx;
-            var cls = "day-card " + (isOpen ? "is-open-day" : "is-closed-day") + (isToday ? " is-today" : "");
+                return (
+                    '<div class="' + cls + '" role="listitem">' +
+                        '<span class="patch-name">' + escapeHtml(isOpen ? day.bn : day.shortBn) + '</span>' +
+                        '<span class="patch-state">' + (isOpen ? "সকাল ১০টা – বিকাল ৪টা" : "বন্ধ") + '</span>' +
+                        (isToday ? '<span class="patch-today-mark">আজ</span>' : '') +
+                    '</div>'
+                );
+            }).join("");
+        }
 
-            return (
-                '<div class="' + cls + '" role="listitem">' +
-                    '<div class="day-left">' +
-                        '<span class="day-name">' + escapeHtml(day.bn) + '</span>' +
-                        (isToday ? '<span class="today-badge">আজ</span>' : '') +
-                    '</div>' +
-                    '<div class="day-status">' +
-                        '<span>' + (isOpen ? "খোলা" : "বন্ধ") + '</span>' +
-                        '<span class="day-time">' + (isOpen ? "সকাল ১০টা – বিকাল ৪টা" : "রোগী দেখেন না") + '</span>' +
-                    '</div>' +
-                '</div>'
-            );
-        }).join("");
-    }
+        // ৩টি বড় বাটনে পরের ৩টি খোলা দিন (আসল তারিখসহ)
+        var picker = document.getElementById("day-picker");
+        var hiddenDay = document.getElementById("selected-day");
+        if (picker && hiddenDay) {
+            var upcoming = getUpcomingOpenDates(nowInfo);
+            picker.innerHTML = upcoming.map(function (item, idx) {
+                var selected = idx === 0 ? " is-selected" : "";
+                var sub = item.isToday ? "আজ • সকাল ১০টা – বিকাল ৪টা" : "সকাল ১০টা – বিকাল ৪টা";
+                return (
+                    '<button type="button" class="day-btn' + selected + '" role="radio" aria-checked="' + (idx === 0 ? "true" : "false") + '" data-day-value="' + escapeHtml(item.label) + '">' +
+                        '<span>' + escapeHtml(item.label) + '</span>' +
+                        '<span class="day-btn-sub">' + escapeHtml(sub) + '</span>' +
+                    '</button>'
+                );
+            }).join("");
 
-    function buildWhatsAppMessage(values) {
-        var name = cleanStr(values && values.name);
-        var age = cleanStr(values && values.age);
-        var phone = cleanStr(values && values.phone);
-        var address = cleanStr(values && values.address);
-        var day = cleanStr(values && values.day);
-        var problem = cleanStr(values && values.problem);
+            if (upcoming.length > 0) {
+                hiddenDay.value = upcoming[0].label;
+            }
 
-        return (
-            "আমি ডা. রুনা প্রিয়াংকা বিশ্বাসের সিরিয়াল নিতে চাই।\n" +
-            "রোগীর নাম: " + name + "\n" +
-            "বয়স: " + age + "\n" +
-            "ফোন নম্বর: " + phone + "\n" +
-            "ঠিকানা: " + address + "\n" +
-            "কোন দিন: " + day + "\n" +
-            "সমস্যা: " + problem
-        );
-    }
-
-    function buildSimpleWhatsAppFormat() {
-        return "আমি ডা. রুনা প্রিয়াংকা বিশ্বাসের সিরিয়াল নিতে চাই। রোগীর নাম: , বয়স: , ঠিকানা: , ফোন নম্বর: , সমস্যা: , কোন দিন: ";
+            picker.querySelectorAll(".day-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    picker.querySelectorAll(".day-btn").forEach(function (b) {
+                        b.classList.remove("is-selected");
+                        b.setAttribute("aria-checked", "false");
+                    });
+                    btn.classList.add("is-selected");
+                    btn.setAttribute("aria-checked", "true");
+                    hiddenDay.value = btn.getAttribute("data-day-value") || "";
+                });
+            });
+        }
     }
 
     function normalizeWaDigits(raw) {
@@ -205,114 +214,67 @@
     }
 
     function applyConfig() {
-        // ডেমো ব্যানার
         var demoBar = document.getElementById("demo-bar");
         if (demoBar) {
             demoBar.hidden = cfg.demo !== true;
         }
 
-        // ক্যানোনিকাল URL (শুধু siteUrl সেট করা থাকলে)
-        var siteUrl = cleanStr(cfg.siteUrl).replace(/\/+$/, "");
-        if (siteUrl) {
-            var canon = document.createElement("link");
-            canon.rel = "canonical";
-            canon.href = siteUrl + "/";
-            document.head.appendChild(canon);
+        // ছবি
+        var cutoutImg = document.getElementById("hero-cutout-img");
+        if (cutoutImg && cleanStr(cfg.photo)) {
+            cutoutImg.src = cleanStr(cfg.photo);
         }
 
-        // ছবি (থাকলে lazy-load img, না থাকলে বা লোড ব্যর্থ হলে "রু" নকশা)
-        var photoPath = cleanStr(cfg.photo);
-        var frame = document.getElementById("doctor-photo-frame");
-        if (frame && photoPath) {
-            var initialHtml = frame.innerHTML;
-            var img = document.createElement("img");
-            img.src = photoPath;
-            img.alt = "ডা. রুনা প্রিয়াংকা বিশ্বাস";
-            img.loading = "lazy";
-            img.decoding = "async";
-            img.addEventListener("error", function () {
-                frame.innerHTML = initialHtml;
-            });
-            frame.innerHTML = "";
-            frame.appendChild(img);
-        }
-
-        // সাধারণ টেক্সট ফিল্ড: ঠিকানা ও ফি
-        var addr = cleanStr(cfg.address);
-        var fee = cleanStr(cfg.fee);
-        document.querySelectorAll('[data-cfg="address"]').forEach(function (el) {
-            el.textContent = addr || "শীঘ্রই যুক্ত হবে";
-        });
-        document.querySelectorAll('[data-cfg="fee"]').forEach(function (el) {
-            el.textContent = fee || "শীঘ্রই যুক্ত হবে";
-        });
-
-        // ফোন নম্বর (ফাঁকা থাকলে ভাঙা tel: লিংক তৈরি হবে না)
+        // ফোন নম্বর
         var phone = cleanStr(cfg.phone);
-        var callBtns = [
-            document.getElementById("header-call-btn"),
-            document.getElementById("hero-call-btn"),
-            document.getElementById("sticky-call-btn")
-        ];
-        var addrPhoneSlot = document.getElementById("address-phone-slot");
-        var inlinePhone = document.querySelector('[data-cfg="phone-inline"]');
+        var telHref = phone ? ("tel:" + phone.replace(/[^\d+]/g, "")) : "#address";
+        ["header-call-btn", "hero-call-btn", "address-call-btn", "sticky-call-btn"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.setAttribute("href", telHref);
+        });
+        var hText = document.getElementById("header-call-text");
+        if (hText && phone) hText.textContent = phone;
+        var heroCallBtn = document.getElementById("hero-call-btn");
+        if (heroCallBtn && phone) heroCallBtn.textContent = phone;
+        document.querySelectorAll('[data-cfg="phone-inline"]').forEach(function (el) {
+            if (phone) el.textContent = phone;
+        });
 
-        if (phone) {
-            var telHref = "tel:" + phone.replace(/[^\d+]/g, "");
-            callBtns.forEach(function (btn) {
-                if (btn) btn.setAttribute("href", telHref);
-            });
-            if (addrPhoneSlot) {
-                addrPhoneSlot.innerHTML = '<a href="' + escapeHtml(telHref) + '">' + escapeHtml(phone) + "</a>";
-            }
-            if (inlinePhone) {
-                inlinePhone.textContent = phone;
-            }
-        } else {
-            callBtns.forEach(function (btn) {
-                if (btn) btn.setAttribute("href", "#address");
-            });
-            if (addrPhoneSlot) addrPhoneSlot.textContent = "শীঘ্রই যুক্ত হবে";
-            if (inlinePhone) inlinePhone.textContent = "শীঘ্রই যুক্ত হবে";
+        // ঠিকানা ও ম্যাপ
+        var addrEl = document.getElementById("chamber-address-text");
+        if (addrEl && cleanStr(cfg.address)) {
+            addrEl.textContent = cleanStr(cfg.address);
         }
-
-        // ম্যাপ লিংক
-        var mapUrl = cleanStr(cfg.mapUrl);
-        var mapSlot = document.getElementById("address-map-slot");
-        if (mapSlot) {
-            if (mapUrl) {
-                mapSlot.innerHTML = '<a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer">Google Maps-এ দেখুন</a>';
+        var mapBtn = document.getElementById("map-btn");
+        if (mapBtn) {
+            if (cleanStr(cfg.mapUrl)) {
+                mapBtn.setAttribute("href", cleanStr(cfg.mapUrl));
+                mapBtn.hidden = false;
             } else {
-                mapSlot.textContent = "শীঘ্রই যুক্ত হবে";
+                mapBtn.hidden = true;
             }
         }
 
-        // WhatsApp বাটনসমূহ (ফাঁকা থাকলে ভাঙা wa.me লিংক নয়, বুকিং সেকশনে নেবে)
-        var waDigits = normalizeWaDigits(cfg.whatsapp);
-        var heroWa = document.getElementById("hero-wa-btn");
-        var stickyWa = document.getElementById("sticky-wa-btn");
-        var waNote = document.getElementById("wa-config-note");
+        // চেম্বারের ছবি (chamberPhotos ফাঁকা থাকলে অংশটা আসবেই না)
+        var photosWrap = document.getElementById("chamber-photos-wrap");
+        if (photosWrap && Array.isArray(cfg.chamberPhotos) && cfg.chamberPhotos.length > 0) {
+            photosWrap.innerHTML = cfg.chamberPhotos.map(function (src) {
+                return '<img src="' + escapeHtml(src) + '" alt="চেম্বারের ছবি" loading="lazy" decoding="async">';
+            }).join("");
+            photosWrap.hidden = false;
+        }
 
-        if (waDigits) {
-            var directUrl = "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(buildSimpleWhatsAppFormat());
-            if (heroWa) {
-                heroWa.setAttribute("href", directUrl);
-                heroWa.setAttribute("target", "_blank");
-                heroWa.setAttribute("rel", "noopener noreferrer");
-            }
-            if (stickyWa) {
-                stickyWa.setAttribute("href", directUrl);
-                stickyWa.setAttribute("target", "_blank");
-                stickyWa.setAttribute("rel", "noopener noreferrer");
-            }
-            if (waNote) {
-                waNote.textContent = "WhatsApp নম্বর যুক্ত আছে (" + cleanStr(cfg.whatsapp) + ")। বাটনে চাপলেই মেসেজ ওপেন হবে।";
-            }
-        } else {
-            if (heroWa) heroWa.setAttribute("href", "#serial-booking");
-            if (stickyWa) stickyWa.setAttribute("href", "#serial-booking");
-            if (waNote) {
-                waNote.textContent = "WhatsApp নম্বর এখনো config.js-এ যুক্ত হয়নি — ডেমোতে নিচের ফরম ও ড্যাশবোর্ডে সিরিয়াল জমা পরীক্ষা করা যাবে।";
+        // ফি (fee ফাঁকা থাকলে ফি-র প্রশ্ন সম্পূর্ণ লুকানো থাকবে)
+        var fee = cleanStr(cfg.fee);
+        var faqFee = document.getElementById("faq-fee-item");
+        if (faqFee) {
+            if (fee) {
+                faqFee.hidden = false;
+                document.querySelectorAll('[data-cfg="fee"]').forEach(function (el) {
+                    el.textContent = fee;
+                });
+            } else {
+                faqFee.hidden = true;
             }
         }
     }
@@ -350,60 +312,14 @@
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
         } catch (err) {
-            // Private mode fallback ignored safely
+            // Ignored
         }
     }
 
-    function renderDashboard() {
-        var listEl = document.getElementById("dashboard-list");
-        if (!listEl) return;
-
-        var items = loadBookings();
-        if (items.length === 0) {
-            listEl.innerHTML = '<p class="dash-empty">এখনো কোনো বুকিং জমা হয়নি। পাশের ফরম পূরণ করে ডেমো পরীক্ষা করে দেখুন।</p>';
-            return;
-        }
-
-        listEl.innerHTML = items.map(function (item, i) {
-            var serialNo = toBnDigits(items.length - i);
-            return (
-                '<div class="dash-entry">' +
-                    '<div class="dash-entry-top">' +
-                        '<strong>#' + serialNo + ' • ' + escapeHtml(item.name) + '</strong>' +
-                        '<span class="dash-badge">' + escapeHtml(item.channel || "ড্যাশবোর্ড") + '</span>' +
-                    '</div>' +
-                    '<p>ফোন: ' + escapeHtml(item.phone) + ' • বয়স: ' + escapeHtml(item.age) + '</p>' +
-                    '<p>ঠিকানা: ' + escapeHtml(item.address) + '</p>' +
-                    '<p>দিন: ' + escapeHtml(item.day) + ' • সমস্যা: ' + escapeHtml(item.problem) + '</p>' +
-                '</div>'
-            );
-        }).join("");
-    }
-
-    function initBookingFlow() {
+    function initBookingForm() {
         var form = document.getElementById("serial-form");
-        var preview = document.getElementById("wa-preview");
         var feedback = document.getElementById("form-feedback");
-        var waSubmitBtn = document.getElementById("btn-submit-whatsapp");
-        var copyBtn = document.getElementById("copy-wa-btn");
-        var clearBtn = document.getElementById("clear-dash-btn");
-
-        if (!form || !preview) return;
-
-        function readFormValues() {
-            return {
-                name: form.elements.name.value.trim(),
-                phone: form.elements.phone.value.trim(),
-                age: form.elements.age.value.trim(),
-                day: form.elements.day.value.trim(),
-                address: form.elements.address.value.trim(),
-                problem: form.elements.problem.value.trim()
-            };
-        }
-
-        function updatePreview() {
-            preview.textContent = buildWhatsAppMessage(readFormValues());
-        }
+        if (!form) return;
 
         function showFeedback(msg, isError) {
             if (!feedback) return;
@@ -412,97 +328,95 @@
             feedback.hidden = false;
         }
 
-        function validateValues(vals) {
-            if (!vals.name || !vals.phone || !vals.age || !vals.address || !vals.problem) {
-                showFeedback("অনুগ্রহ করে রোগীর নাম, ফোন নম্বর, বয়স, ঠিকানা এবং সমস্যা পূরণ করুন।", true);
-                return false;
-            }
-            return true;
-        }
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var name = form.elements.name.value.trim();
+            var phone = form.elements.phone.value.trim();
+            var age = form.elements.age.value.trim();
+            var day = form.elements.day.value.trim();
+            var address = form.elements.address.value.trim();
+            var problem = form.elements.problem.value.trim();
 
-        function storeBooking(vals, channel) {
+            if (!name || !phone || !age || !day) {
+                showFeedback("অনুগ্রহ করে রোগীর নাম, মোবাইল নম্বর, বয়স এবং কোন দিন আসবেন নির্বাচন করুন।", true);
+                return;
+            }
+
             var items = loadBookings();
             items.unshift({
-                name: vals.name,
-                phone: vals.phone,
-                age: vals.age,
-                day: vals.day,
-                address: vals.address,
-                problem: vals.problem,
-                channel: channel,
+                name: name,
+                phone: phone,
+                age: age,
+                day: day,
+                address: address,
+                problem: problem,
                 savedAt: new Date().toISOString()
             });
             saveBookings(items);
-            renderDashboard();
-        }
 
-        form.addEventListener("input", updatePreview);
-        form.addEventListener("change", updatePreview);
-        updatePreview();
+            var msg =
+                "আমি ডা. রুনা প্রিয়াংকা বিশ্বাসের সিরিয়াল নিতে চাই।\n" +
+                "রোগীর নাম: " + name + "\n" +
+                "বয়স: " + age + "\n" +
+                "মোবাইল: " + phone + "\n" +
+                "কোন দিন: " + day +
+                (address ? "\nঠিকানা: " + address : "") +
+                (problem ? "\nসমস্যা: " + problem : "");
 
-        // অপশন ২: ড্যাশবোর্ডে সিরিয়াল জমা দিন
-        form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var vals = readFormValues();
-            if (!validateValues(vals)) return;
-
-            storeBooking(vals, "ড্যাশবোর্ড");
-            showFeedback("সিরিয়ালটি ডেমো ড্যাশবোর্ডে জমা হয়েছে (নিচে বা পাশে দেখুন)।", false);
+            var waDigits = normalizeWaDigits(cfg.whatsapp);
+            if (waDigits) {
+                showFeedback("আপনার সিরিয়াল লেখা হয়েছে। এখন WhatsApp খুলছে...", false);
+                window.open("https://wa.me/" + waDigits + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+            } else {
+                showFeedback("আপনার সিরিয়াল গ্রহণ করা হয়েছে।", false);
+            }
         });
+    }
 
-        // অপশন ১: WhatsApp-এ ফরম্যাট পাঠান (+ ড্যাশবোর্ডেও জমা)
-        if (waSubmitBtn) {
-            waSubmitBtn.addEventListener("click", function () {
-                var vals = readFormValues();
-                if (!validateValues(vals)) return;
+    function initDashboardPage() {
+        var listEl = document.getElementById("dashboard-list");
+        var clearBtn = document.getElementById("clear-dash-btn");
+        if (!listEl) return;
 
-                var text = buildWhatsAppMessage(vals);
-                storeBooking(vals, "WhatsApp + ড্যাশবোর্ড");
-
-                var waDigits = normalizeWaDigits(cfg.whatsapp);
-                if (waDigits) {
-                    showFeedback("তথ্য ড্যাশবোর্ডে সংরক্ষিত হয়েছে এবং WhatsApp ওপেন হচ্ছে...", false);
-                    window.open("https://wa.me/" + waDigits + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
-                } else {
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).catch(function () {});
-                    }
-                    showFeedback("তথ্য ড্যাশবোর্ডে জমা হয়েছে এবং WhatsApp মেসেজ ফরম্যাট কপি হয়েছে (নম্বর যুক্ত করলে সরাসরি WhatsApp অ্যাপ খুলবে)।", false);
-                }
-            });
-        }
-
-        if (copyBtn) {
-            copyBtn.addEventListener("click", function () {
-                var msg = preview.textContent || "";
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(msg).then(function () {
-                        copyBtn.textContent = "কপি হয়েছে";
-                        setTimeout(function () { copyBtn.textContent = "কপি করুন"; }, 1800);
-                    }).catch(function () {});
-                }
-            });
+        function render() {
+            var items = loadBookings();
+            if (items.length === 0) {
+                listEl.innerHTML = '<p class="dash-empty">এখনো কোনো সিরিয়াল জমা হয়নি।</p>';
+                return;
+            }
+            listEl.innerHTML = items.map(function (item, idx) {
+                var num = toBnDigits(items.length - idx);
+                return (
+                    '<div class="dash-row">' +
+                        '<div class="dash-row-head">' +
+                            '<strong>#' + num + ' • ' + escapeHtml(item.name) + ' (' + escapeHtml(item.age) + ')</strong>' +
+                            '<span>' + escapeHtml(item.day) + '</span>' +
+                        '</div>' +
+                        '<p>মোবাইল: ' + escapeHtml(item.phone) + (item.address ? ' • ঠিকানা: ' + escapeHtml(item.address) : '') + '</p>' +
+                        (item.problem ? '<p>সমস্যা: ' + escapeHtml(item.problem) + '</p>' : '') +
+                    '</div>'
+                );
+            }).join("");
         }
 
         if (clearBtn) {
             clearBtn.addEventListener("click", function () {
                 saveBookings([]);
-                renderDashboard();
+                render();
             });
         }
-
-        renderDashboard();
+        render();
     }
 
-    // পরীক্ষার জন্য helper (console বা Node check)
     window.__HHC_RUNA_SCHEDULE = {
         computeChamberStatus: computeChamberStatus
     };
 
     document.addEventListener("DOMContentLoaded", function () {
         applyConfig();
-        renderLiveSchedule();
+        renderScheduleAndStatus();
         initMobileMenu();
-        initBookingFlow();
+        initBookingForm();
+        initDashboardPage();
     });
 })();
