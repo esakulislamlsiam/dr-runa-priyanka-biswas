@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0F5B46"/>
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#EEF6F2" stroke-width="1.5" opacity="0.55"/>
+  <text x="32" y="42" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="28" fill="#FFFFFF">রু</text>
+</svg>

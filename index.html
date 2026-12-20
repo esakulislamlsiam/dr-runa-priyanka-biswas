@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex"><!-- লাইভ করার সময় এই লাইন মুছবেন -->
+    <title>ডা. রুনা প্রিয়াংকা বিশ্বাস | মেডিসিন, গাইনি, মা ও শিশু রোগের চিকিৎসক</title>
+    <meta name="description" content="ডা. রুনা প্রিয়াংকা বিশ্বাস (MBBS, CMU, MPH, DMU, BMDC Reg No: A 50204) — মেডিসিন, গাইনি, মা ও শিশু রোগে অভিজ্ঞ চিকিৎসক। রোগী দেখেন প্রতি বুধবার, বৃহস্পতিবার ও শুক্রবার সকাল ১০টা থেকে বিকাল ৪টা পর্যন্ত।">
+    <meta name="theme-color" content="#0F5B46">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="bn_BD">
+    <meta property="og:title" content="ডা. রুনা প্রিয়াংকা বিশ্বাস | মেডিসিন, গাইনি, মা ও শিশু রোগের চিকিৎসক">
+    <meta property="og:description" content="MBBS, CMU, MPH, DMU | BMDC Reg No: A 50204। রোগী দেখেন: বুধবার, বৃহস্পতিবার ও শুক্রবার, সকাল ১০টা থেকে বিকাল ৪টা।">
+
+    <!-- Favicon (relative path) -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Google Fonts: Anek Bangla (700/800) & Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Physician Structured Data (শুধু জানা তথ্য দিয়ে) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Physician",
+      "name": "ডা. রুনা প্রিয়াংকা বিশ্বাস",
+      "alternateName": "Dr. Runa Priyanka Biswas",
+      "description": "মেডিসিন, গাইনি, মা ও শিশু রোগে অভিজ্ঞ চিকিৎসক। MBBS, CMU, MPH, DMU। BMDC Reg No: A 50204।",
+      "medicalSpecialty": ["GeneralPractice", "Gynecology", "Pediatrics"],
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "BMDC Reg No",
+        "value": "A 50204"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- ডেমো ব্যানার (config.js-এ demo: true থাকলে প্রদর্শিত হয়) -->
+    <div id="demo-bar" class="demo-bar" hidden>
+        <div class="container demo-bar-inner">
+            <span>ডেমো ওয়েবসাইট — ক্লায়েন্ট প্রিভিউ</span>
+        </div>
+    </div>
+
+    <!-- ১. হেডার -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand-link">
+                <span class="brand-monogram" aria-hidden="true">রু</span>
+                <span class="brand-text">
+                    <span class="brand-name">ডা. রুনা প্রিয়াংকা বিশ্বাস</span>
+                    <span class="brand-sub">MBBS, CMU, MPH, DMU</span>
+                </span>
+            </a>
+
+            <nav class="main-nav" aria-label="মূল মেনু">
+                <a href="#about">পরিচয়</a>
+                <a href="#services">সেবা</a>
+                <a href="#schedule">সময়</a>
+                <a href="#address">ঠিকানা</a>
+            </nav>
+
+            <div class="header-actions">
+                <a id="header-call-btn" href="#address" class="btn btn-call-header">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span class="btn-call-label">কল করুন</span>
+                </a>
+                <button id="menu-toggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="মেনু খুলুন">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-nav" class="mobile-nav" aria-label="মোবাইল মেনু" hidden>
+            <div class="container mobile-nav-inner">
+                <a href="#about">পরিচয়</a>
+                <a href="#services">সেবা</a>
+                <a href="#schedule">সময়</a>
+                <a href="#serial-booking">সিরিয়াল বুকিং</a>
+                <a href="#address">ঠিকানা</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top">
+        <!-- ২. হিরো সেকশন -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div id="live-status-line" class="live-status" aria-live="polite">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span id="live-status-text">চেম্বারের সময় হিসাব করা হচ্ছে...</span>
+                    </div>
+
+                    <h1 class="hero-title">ডা. রুনা প্রিয়াংকা বিশ্বাস</h1>
+                    <p class="hero-role">মেডিসিন, গাইনি, মা ও শিশু রোগে অভিজ্ঞ চিকিৎসক</p>
+
+                    <div class="credential-row">
+                        <span class="credential-pill">MBBS, CMU, MPH, DMU</span>
+                        <span class="credential-pill credential-bmdc">BMDC Reg No: A 50204</span>
+                    </div>
+
+                    <p class="hero-hours-note">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>রোগী দেখেন: বুধবার, বৃহস্পতিবার ও শুক্রবার • সকাল ১০টা – বিকাল ৪টা</span>
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a id="hero-call-btn" href="#address" class="btn btn-red">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <span id="hero-call-text">কল করুন</span>
+                        </a>
+                        <a id="hero-wa-btn" href="#serial-booking" class="btn btn-green">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            <span>WhatsApp করুন</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ডানে ছবি অথবা নামের আদ্যক্ষর "রু" দিয়ে নকশা -->
+                <div class="hero-visual">
+                    <div id="doctor-photo-frame" class="portrait-frame">
+                        <!-- আসল ছবি থাকলে script.js দ্বারা <img> রেন্ডার হবে; না থাকলে পরিচ্ছন্ন "রু" মনোগ্রাম -->
+                        <div class="monogram-placeholder" role="img" aria-label="ডা. রুনা প্রিয়াংকা বিশ্বাস">
+                            <div class="monogram-inner">
+                                <svg class="monogram-line-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                    <path d="M14 10v10a10 10 0 0 0 20 0V10"/>
+                                    <path d="M24 30v6a6 6 0 0 0 12 0v-3"/>
+                                    <circle cx="36" cy="30" r="3"/>
+                                </svg>
+                                <span class="monogram-letters">রু</span>
+                                <span class="monogram-caption">ডা. রুনা প্রিয়াংকা বিশ্বাস</span>
+                                <span class="monogram-sub">ছবি শীঘ্রই যুক্ত হবে</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৩. সাপ্তাহিক সময়সূচি (পাতার সবচেয়ে স্পষ্ট ও প্রধান অংশ) -->
+        <section id="schedule" class="section schedule-section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">সাপ্তাহিক রোগী দেখার সময়সূচি</h2>
+                    <p class="section-desc">প্রতি সপ্তাহে ৩ দিন নিয়মিত রোগী দেখেন। আজকের দিনটি লাল রঙে চিহ্নিত রয়েছে।</p>
+                </div>
+
+                <div id="week-grid" class="week-grid" role="list" aria-label="সাপ্তাহিক চেম্বারের সময়সূচি">
+                    <!-- JavaScript দ্বারা ৭ দিনের সারি রেন্ডার হবে -->
+                </div>
+
+                <div class="schedule-summary">
+                    <div class="summary-item summary-open">
+                        <span class="swatch swatch-open" aria-hidden="true"></span>
+                        <span><strong>খোলা (বুধ, বৃহঃ ও শুক্রবার):</strong> সকাল ১০টা থেকে বিকাল ৪টা</span>
+                    </div>
+                    <div class="summary-item summary-closed">
+                        <span class="swatch swatch-closed" aria-hidden="true"></span>
+                        <span><strong>বন্ধ (শনি, রবি, সোম ও মঙ্গলবার):</strong> নিয়মিত চেম্বার বন্ধ থাকে</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৪. সেবা (তিন ভাগে) -->
+        <!-- ডাক্তার নিশ্চিত করবেন -->
+        <section id="services" class="section services-section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">চিকিৎসা সেবাসমূহ</h2>
+                    <p class="section-desc">মা, শিশু ও সাধারণ রোগীদের জন্য পরামর্শ ও ফলোআপ সেবা।</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <h3>মেডিসিন</h3>
+                        <ul class="service-list">
+                            <li>জ্বর</li>
+                            <li>সর্দি-কাশি</li>
+                            <li>ডায়াবেটিস ও উচ্চ রক্তচাপের ফলোআপ</li>
+                            <li>গ্যাস্ট্রিক</li>
+                            <li>রক্তস্বল্পতা</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.35-9-9.5C1.5 7.5 4.5 4 8.5 4c2.1 0 3.5 1.3 3.5 1.3S13.4 4 15.5 4c4 0 7 3.5 5.5 7.5-2 5.15-9 9.5-9 9.5z"/></svg>
+                        </div>
+                        <h3>গাইনি ও মাতৃস্বাস্থ্য</h3>
+                        <ul class="service-list">
+                            <li>গর্ভকালীন চেকআপ</li>
+                            <li>প্রসব-পরবর্তী পরামর্শ</li>
+                            <li>মাসিকের সমস্যা</li>
+                            <li>পরিবার পরিকল্পনা পরামর্শ</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                        </div>
+                        <h3>শিশু স্বাস্থ্য</h3>
+                        <ul class="service-list">
+                            <li>জ্বর</li>
+                            <li>ঠান্ডা-কাশি</li>
+                            <li>পুষ্টি ও ওজন</li>
+                            <li>টিকা বিষয়ে পরামর্শ</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৫. পরিচয় -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="about-box">
+                    <div class="about-meta">
+                        <span class="about-tag">চিকিৎসক পরিচিতি</span>
+                        <h2>ডা. রুনা প্রিয়াংকা বিশ্বাস</h2>
+                        <p class="about-bmdc">BMDC Reg No: A 50204</p>
+                    </div>
+                    <div class="about-copy">
+                        <p>
+                            ডা. রুনা প্রিয়াংকা বিশ্বাস MBBS, CMU, MPH এবং DMU ডিগ্রিধারী একজন নিবন্ধিত চিকিৎসক। তিনি মেডিসিন, গাইনি এবং মা ও শিশু রোগের চিকিৎসাসেবা প্রদান করেন।
+                        </p>
+                        <p>
+                            প্রতি বুধবার, বৃহস্পতিবার ও শুক্রবার সকাল ১০টা থেকে বিকাল ৪টা পর্যন্ত তিনি রোগী দেখেন এবং সপ্তাহের বাকি চার দিন (শনি থেকে মঙ্গলবার) চেম্বার বন্ধ থাকে।
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৬. আসার আগে -->
+        <section id="checklist" class="section checklist-section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">চেম্বারে আসার আগে কী কী সঙ্গে আনবেন</h2>
+                    <p class="section-desc">সঠিক পরামর্শ ও সময় বাঁচাতে নিচের কাগজপত্রগুলো সাথে নিয়ে আসার চেষ্টা করুন।</p>
+                </div>
+
+                <div class="checklist-grid">
+                    <div class="check-item">
+                        <span class="check-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </span>
+                        <p>আগের প্রেসক্রিপশন ও রিপোর্ট</p>
+                    </div>
+                    <div class="check-item">
+                        <span class="check-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </span>
+                        <p>চলমান ওষুধের নাম বা প্যাকেট</p>
+                    </div>
+                    <div class="check-item">
+                        <span class="check-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </span>
+                        <p>গর্ভবতী হলে ANC কার্ড সঙ্গে আনুন</p>
+                    </div>
+                    <div class="check-item">
+                        <span class="check-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </span>
+                        <p>শিশুর জন্য টিকার কার্ড সঙ্গে আনুন</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- সিরিয়াল বুকিং (২টি অপশন: WhatsApp ফরম্যাট + ড্যাশবোর্ডে জমা) -->
+        <section id="serial-booking" class="section booking-section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">অনলাইন সিরিয়াল ও বুকিং ডেমো</h2>
+                    <p class="section-desc">রোগী ফরম পূরণ করে সরাসরি WhatsApp-এ পাঠাতে পারবেন এবং একই সাথে চেম্বারের ড্যাশবোর্ডেও তালিকা জমা হবে।</p>
+                </div>
+
+                <div class="booking-layout">
+                    <!-- বুকিং ফরম -->
+                    <form id="serial-form" class="booking-card" novalidate>
+                        <div class="form-row-two">
+                            <div class="form-group">
+                                <label for="p-name">রোগীর নাম *</label>
+                                <input type="text" id="p-name" name="name" required placeholder="যেমন: মোছা. আমেনা বেগম">
+                            </div>
+                            <div class="form-group">
+                                <label for="p-phone">ফোন নম্বর *</label>
+                                <input type="tel" id="p-phone" name="phone" required placeholder="01XXXXXXXXX">
+                            </div>
+                        </div>
+
+                        <div class="form-row-two">
+                            <div class="form-group">
+                                <label for="p-age">রোগীর বয়স *</label>
+                                <input type="text" id="p-age" name="age" required placeholder="যেমন: ২৮ বছর / ৬ মাস">
+                            </div>
+                            <div class="form-group">
+                                <label for="p-day">কোন দিন আসবেন *</label>
+                                <select id="p-day" name="day" required>
+                                    <option value="বুধবার (সকাল ১০টা – বিকাল ৪টা)">বুধবার (সকাল ১০টা – বিকাল ৪টা)</option>
+                                    <option value="বৃহস্পতিবার (সকাল ১০টা – বিকাল ৪টা)">বৃহস্পতিবার (সকাল ১০টা – বিকাল ৪টা)</option>
+                                    <option value="শুক্রবার (সকাল ১০টা – বিকাল ৪টা)">শুক্রবার (সকাল ১০টা – বিকাল ৪টা)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="p-address">ঠিকানা *</label>
+                            <input type="text" id="p-address" name="address" required placeholder="আপনার এলাকা বা ঠিকানা লিখুন">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="p-problem">সমস্যার বিবরণ *</label>
+                            <textarea id="p-problem" name="problem" rows="3" required placeholder="সংক্ষেপে রোগের সমস্যা লিখুন"></textarea>
+                        </div>
+
+                        <div id="form-feedback" class="form-feedback" hidden></div>
+
+                        <div class="booking-buttons">
+                            <button type="button" id="btn-submit-whatsapp" class="btn btn-green">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                <span>অপশন ১: WhatsApp-এ ফরম্যাট পাঠান</span>
+                            </button>
+                            <button type="submit" id="btn-submit-dashboard" class="btn btn-red">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                <span>অপশন ২: ড্যাশবোর্ডে সিরিয়াল জমা দিন</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- লাইভ মেসেজ প্রিভিউ ও ডেমো ড্যাশবোর্ড -->
+                    <aside class="dashboard-card" aria-label="সিরিয়াল ড্যাশবোর্ড ও WhatsApp প্রিভিউ">
+                        <div class="dashboard-block">
+                            <div class="dash-head">
+                                <h3>WhatsApp মেসেজ ফরম্যাট</h3>
+                                <button type="button" id="copy-wa-btn" class="btn-small">কপি করুন</button>
+                            </div>
+                            <pre id="wa-preview" class="wa-preview"></pre>
+                            <p id="wa-config-note" class="muted-note"></p>
+                        </div>
+
+                        <div class="dashboard-block dash-list-wrap">
+                            <div class="dash-head">
+                                <h3>জমা হওয়া সিরিয়াল (ডেমো ড্যাশবোর্ড)</h3>
+                                <button type="button" id="clear-dash-btn" class="btn-small btn-small-muted">তালিকা মুছুন</button>
+                            </div>
+                            <div id="dashboard-list" class="dashboard-list">
+                                <!-- JavaScript দ্বারা রেন্ডার হবে -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৭. সাধারণ প্রশ্ন (৪টা) -->
+        <section id="faq" class="section faq-section">
+            <div class="container faq-container">
+                <div class="section-head">
+                    <h2 class="section-title">সাধারণ প্রশ্ন ও উত্তর</h2>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>১. কোন কোন দিন রোগী দেখেন?</summary>
+                        <div class="faq-body">
+                            প্রতি বুধবার, বৃহস্পতিবার ও শুক্রবার সকাল ১০টা থেকে বিকাল ৪টা পর্যন্ত রোগী দেখেন। শনি, রবি, সোম ও মঙ্গলবার চেম্বার বন্ধ থাকে।
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>২. সিরিয়াল কীভাবে দেব?</summary>
+                        <div class="faq-body">
+                            উপরের ফরম পূরণ করে সরাসরি WhatsApp-এ পাঠাতে পারেন অথবা ওয়েবসাইটের বুকিং অপশন ব্যবহার করে সিরিয়াল জমা দিতে পারেন। চেম্বারের ফোন নম্বর (<span data-cfg="phone-inline">শীঘ্রই যুক্ত হবে</span>) যুক্ত হলে কল করেও সিরিয়াল নেওয়া যাবে।
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>৩. পরামর্শ ফি কত?</summary>
+                        <div class="faq-body">
+                            পরামর্শ ফি: <strong data-cfg="fee">শীঘ্রই যুক্ত হবে</strong>।
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>৪. চেম্বারে আসার সময় কী কী সঙ্গে আনব?</summary>
+                        <div class="faq-body">
+                            আগের প্রেসক্রিপশন ও পরীক্ষার রিপোর্ট, বর্তমানে যেসব ওষুধ খাচ্ছেন তার নাম বা প্যাকেট, গর্ভবতী হলে ANC কার্ড এবং শিশুর ক্ষেত্রে টিকার কার্ড সঙ্গে নিয়ে আসুন।
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৮. ঠিকানা -->
+        <section id="address" class="section address-section">
+            <div class="container">
+                <div class="address-card">
+                    <div class="address-info">
+                        <h2>চেম্বারের ঠিকানা ও যোগাযোগ</h2>
+                        <dl class="address-dl">
+                            <div class="dl-row">
+                                <dt>চেম্বার ও ঠিকানা:</dt>
+                                <dd data-cfg="address">শীঘ্রই যুক্ত হবে</dd>
+                            </div>
+                            <div class="dl-row">
+                                <dt>মোবাইল নম্বর:</dt>
+                                <dd id="address-phone-slot">শীঘ্রই যুক্ত হবে</dd>
+                            </div>
+                            <div class="dl-row">
+                                <dt>পরামর্শ ফি:</dt>
+                                <dd data-cfg="fee">শীঘ্রই যুক্ত হবে</dd>
+                            </div>
+                            <div class="dl-row">
+                                <dt>লোকেশন ম্যাপ:</dt>
+                                <dd id="address-map-slot">শীঘ্রই যুক্ত হবে</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ৯. ফুটার -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-bmdc">ডা. রুনা প্রিয়াংকা বিশ্বাস • BMDC Reg No: A 50204</p>
+            <p class="footer-disclaimer">এই ওয়েবসাইটের তথ্য চিকিৎসকের পরামর্শের বিকল্প নয়। জরুরি অবস্থায় নিকটস্থ হাসপাতালে যান।</p>
+            <p class="footer-credit">ওয়েবসাইট: Zayvik</p>
+        </div>
+    </footer>
+
+    <!-- ১০. মোবাইলে নিচে স্থির বার -->
+    <div class="mobile-sticky-bar" aria-label="দ্রুত যোগাযোগ">
+        <a id="sticky-call-btn" href="#address" class="sticky-btn sticky-call">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span id="sticky-call-text">কল করুন</span>
+        </a>
+        <a id="sticky-wa-btn" href="#serial-booking" class="sticky-btn sticky-wa">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
