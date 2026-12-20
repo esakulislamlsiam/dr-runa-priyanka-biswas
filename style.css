@@ -1,1009 +1,1407 @@
+/* =========================================================
+   নকশি কাঁথা ও গ্রামীণ তাঁতের অনুপ্রেরণায় সাজানো মূল স্টাইলশিট
+   রং: #0B4A3C (গাঢ় সবুজ), #C4242F (শাড়ির লাল), #F2A922 (গাঁদা হলুদ), #F7C9CF (হালকা গোলাপি), #FFFFFF (সাদা)
+   ফন্ট: Baloo Da 2 (শিরোনাম), Hind Siliguri (মূল লেখা)
+   গ্রেডিয়েন্ট, ছায়া, পিল ব্যাজ বা বাক্সবদ্ধ আইকন ছাড়া
+   ========================================================= */
+
 :root {
-    --green: #0B4A3C;
-    --green-soft: #E5EFEA;
-    --red: #C4242F;
-    --yellow: #F2A922;
-    --pink: #F7C9CF;
-    --white: #FFFFFF;
-    --ink: #0B4A3C;
-    --muted: #3A5A50;
-    --font-heading: 'Baloo Da 2', system-ui, sans-serif;
-    --font-body: 'Hind Siliguri', system-ui, sans-serif;
+  --green: #0B4A3C;
+  --green-ink: #123B32;
+  --red: #C4242F;
+  --marigold: #F2A922;
+  --pink: #F7C9CF;
+  --white: #FFFFFF;
+
+  /* উষ্ণ তাঁতের সুতির পটভূমি (কোনো ঠান্ডা ধূসর নয়) */
+  --cotton: #FBF7F0;
+  --cotton-deep: #F3EAD9;
+  --cotton-mint: #E2EFE8;
+  --cotton-rose: #FDF3F4;
+
+  --ink-dark: #142B25;
+  --ink-muted: #466159;
+  --stitch-line: rgba(11, 74, 60, 0.22);
+
+  --font-display: 'Baloo Da 2', 'Hind Siliguri', sans-serif;
+  --font-body: 'Hind Siliguri', sans-serif;
 }
 
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--ink);
-    background-color: var(--white);
-    overflow-x: hidden;
-    padding-bottom: 68px;
-}
-
-h1, h2, h3, .brand-name, .btn, .sticky-btn, .day-btn {
-    font-family: var(--font-heading);
-    font-weight: 700;
-}
-
-h1, h2, h3, p, ul {
-    margin-top: 0;
-}
-
-a {
-    color: inherit;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem; /* 17px ভিত্তি */
+  line-height: 1.7;
+  color: var(--ink-dark);
+  background-color: var(--white);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 img {
-    max-width: 100%;
-    height: auto;
-    display: block;
+  max-width: 100%;
+  display: block;
 }
 
-.icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.24;
+  margin-top: 0;
+  color: var(--green);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--marigold);
+  color: var(--green);
+  font-weight: 700;
+  padding: 12px 18px;
+  z-index: 999;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
 }
 
 .container {
-    width: 100%;
-    max-width: 1140px;
-    margin-inline: auto;
-    padding-inline: 16px;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 20px;
 }
 
-/* ডেমো বার */
+/* =========================================================
+   ১. ডেমো বার
+   ========================================================= */
 .demo-bar {
-    background-color: #073329;
-    color: var(--pink);
-    font-size: 14px;
-    font-weight: 600;
-    padding: 6px 0;
+  background-color: #08392E;
+  color: var(--white);
+  border-bottom: 1px dashed rgba(247, 201, 207, 0.35);
+  font-size: 0.95rem;
 }
 
 .demo-bar-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-block: 6px;
+}
+
+.demo-bar-label {
+  color: var(--pink);
+  font-weight: 600;
 }
 
 .demo-bar-link {
-    color: var(--yellow);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  color: var(--marigold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* শান্ত হেডার (বর্ডার-বক্স/ছায়া/পিল ছাড়া) */
+.demo-bar-link:hover {
+  color: var(--white);
+}
+
+/* =========================================================
+   হেডার
+   ========================================================= */
 .site-header {
-    background-color: var(--white);
+  background-color: var(--white);
+  border-bottom: 1px solid rgba(11, 74, 60, 0.14);
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 
 .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 58px;
-    padding-block: 6px;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 8px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand-monogram {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pink);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  border-radius: 50%;
+  border: 2px dashed var(--red);
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .brand-name {
-    text-decoration: none;
-    color: var(--green);
-    font-size: 18px;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.2;
 }
 
-.main-nav {
-    display: none;
-    align-items: center;
-    gap: 24px;
-    font-weight: 600;
-    font-size: 16px;
+.brand-sub {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.main-nav a {
-    text-decoration: none;
-    color: var(--ink);
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
 
-.main-nav a:hover,
-.main-nav a:focus-visible {
-    color: var(--red);
+.site-nav a {
+  text-decoration: none;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--red);
+  border-bottom-color: var(--red);
 }
 
 .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
-.header-call-link {
-    display: none;
-    align-items: center;
-    gap: 6px;
-    min-height: 48px;
-    padding: 8px 12px;
-    text-decoration: none;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    color: var(--red);
+.header-call {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  background-color: var(--cotton);
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+  border-bottom: 2px solid var(--red);
+}
+
+.header-call:hover {
+  background-color: var(--pink);
 }
 
 .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border: 0;
-    background: transparent;
-    color: var(--green);
-    cursor: pointer;
+  display: none;
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 0;
+  color: var(--green);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .mobile-nav {
-    background-color: var(--white);
-    padding-bottom: 10px;
+  background-color: var(--cotton);
+  border-top: 1px dashed var(--stitch-line);
+  padding: 10px 20px 18px;
+  display: flex;
+  flex-direction: column;
 }
 
-.mobile-nav-inner {
-    display: flex;
-    flex-direction: column;
+.nav-mobile-link {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--green);
+  font-weight: 600;
+  border-bottom: 1px dashed rgba(11, 74, 60, 0.16);
 }
 
-.mobile-nav a {
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    padding: 8px 4px;
-    text-decoration: none;
-    font-weight: 600;
-    color: var(--ink);
+.nav-mobile-link:last-child {
+  border-bottom: 0;
 }
 
-/* ১. হিরো (গাঢ় সবুজ #0B4A3C + হালকা সেলাই + এমব্রয়ডারি হুপ) */
-.hero-section {
-    position: relative;
-    background-color: var(--green);
-    color: var(--white);
-    padding: 16px 0 28px;
-    overflow: hidden;
+/* =========================================================
+   ২. হিরো: গাঢ় সবুজ কাঁথা + গোলাপি হুপ ও হাতে-বোনা পদ্ম সেলাই
+   ========================================================= */
+.hero {
+  position: relative;
+  background-color: var(--green);
+  color: var(--white);
+  padding: 44px 0 54px;
+  overflow: hidden;
 }
 
-.hero-stitch-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
+.kantha-selvedge {
+  display: block;
+  width: 100%;
+  height: 22px;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.kantha-selvedge-top {
+  position: absolute;
+  top: 8px;
+  left: 0;
+}
+
+.kantha-selvedge-bottom {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
 }
 
 .hero-grid {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-    align-items: center;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 36px 48px;
+  position: relative;
+  z-index: 2;
 }
 
-/* হুপ ও কাটআউট ছবি (মাথা ওপর দিয়ে বের হবে, নিচে গোলের ভেতরে কাটা) */
-.hero-visual {
-    display: flex;
-    justify-content: center;
+.hero-copy h1 {
+  color: var(--white);
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.16;
+  margin-bottom: 14px;
 }
 
-.hoop-stage {
-    position: relative;
-    width: 176px;
-    height: 204px;
-}
-
-.hoop-svg {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.hoop-ring-outer {
-    stroke-dashoffset: 905;
-    animation: stitchDraw 2s ease-out forwards;
-}
-
-@keyframes stitchDraw {
-    from { stroke-dashoffset: 905; }
-    to { stroke-dashoffset: 0; }
-}
-
-.hero-cutout-wrap {
-    position: absolute;
-    left: 11%;
-    right: 11%;
-    bottom: 12.8%;
-    top: 0;
-    overflow: hidden;
-    border-bottom-left-radius: 999px;
-    border-bottom-right-radius: 999px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-}
-
-.hero-cutout-wrap img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.hero-content {
-    text-align: center;
-}
-
-.hero-name {
-    font-size: clamp(1.85rem, 6.2vw, 3.3rem);
-    line-height: 1.12;
-    color: var(--white);
-    margin-bottom: 6px;
-}
-
-.hero-place-line {
-    font-family: var(--font-heading);
-    font-size: clamp(1.1rem, 3.2vw, 1.45rem);
-    font-weight: 700;
-    color: var(--yellow);
-    margin-bottom: 4px;
+.hero-lead {
+  color: var(--marigold);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 12px;
 }
 
 .hero-role {
-    font-size: 16px;
-    color: var(--pink);
-    margin-bottom: 6px;
+  color: var(--white);
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin: 0 0 6px;
 }
 
-.hero-creds {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.88);
-    margin-bottom: 16px;
+.hero-qual {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1rem;
+  margin: 0 0 28px;
 }
 
-.hero-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
+/* সাধারণ ও স্পষ্ট ৪৮px+ বাটন */
 .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 10px 18px;
-    border-radius: 6px;
-    text-decoration: none;
-    border: 0;
-    cursor: pointer;
-    font-size: 17px;
-    line-height: 1.2;
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 26px;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.btn-yellow {
-    background-color: var(--yellow);
-    color: var(--green);
+.btn-marigold {
+  background-color: var(--marigold);
+  color: #103229;
 }
 
-.btn-red {
-    background-color: var(--red);
-    color: var(--white);
+.btn-marigold:hover {
+  background-color: #DF9814;
+}
+
+.btn-saree-red {
+  background-color: var(--red);
+  color: var(--white);
+}
+
+.btn-saree-red:hover {
+  background-color: #A61C26;
 }
 
 .btn-green {
-    background-color: var(--green);
-    color: var(--white);
+  background-color: var(--green);
+  color: var(--white);
 }
 
-.btn-outline-dark {
-    background-color: var(--pink);
-    color: var(--green);
+.btn-green:hover {
+  background-color: #08382D;
 }
 
 .hero-status-line {
-    font-size: 15px;
-    color: var(--pink);
-    font-weight: 500;
-    margin-bottom: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pink);
+  font-size: 1rem;
+  font-weight: 500;
 }
 
-/* সাধারণ সেকশন */
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--pink);
+  flex-shrink: 0;
+}
+
+.status-dot.is-open {
+  background-color: var(--marigold);
+}
+
+/* ডানদিকে: গোলাপি এমব্রয়ডারি হুপ ও কাটআউট ছবি */
+.hero-portrait-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.hoop-stage {
+  position: relative;
+  width: 344px;
+  height: 372px;
+  flex-shrink: 0;
+}
+
+.hoop-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* সূচ-ফোঁড় আঁকার একমাত্র অ্যানিমেশন (~2s) */
+.hoop-ring-anim {
+  stroke-dasharray: 825;
+  stroke-dashoffset: 825;
+  animation: drawKanthaHoop 2s ease-out forwards;
+}
+
+@keyframes drawKanthaHoop {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/*
+  SVG viewBox="0 0 380 410":
+  গোলাপি হুপ কেন্দ্র (190, 230), ব্যাসার্ধ r = 127
+  বৃত্তের বাম = 63 (16.5789%), ডান = 317 (16.5789%), নিচ = 357 (অর্থাৎ নিচ থেকে 12.9268%)
+  উচ্চতা 357u, প্রস্থ 254u -> নিচের বৃত্তচাপ ব্যাসার্ধ = 127 / 254 = 50% অনুভূমিক, 127 / 357 = 35.574% উল্লম্ব।
+  এতে মাথা হুপের ওপর দিয়ে সুন্দরভাবে বেরিয়ে থাকবে এবং নিচের অংশ গোলের ভেতরে নিখুঁতভাবে কাটা থাকবে!
+*/
+.cutout-slot {
+  position: absolute;
+  left: 17.105%;
+  right: 17.105%;
+  top: 0;
+  bottom: 13.415%;
+  border-bottom-left-radius: 50% 35.211%;
+  border-bottom-right-radius: 50% 35.211%;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cutout-slot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 528 / 750;
+  object-fit: contain;
+}
+
+/* =========================================================
+   সাধারণ সেকশন হেডার
+   ========================================================= */
 .section {
-    padding: 44px 0;
+  padding: 68px 0;
 }
 
-.section-title {
-    font-size: clamp(1.55rem, 4.5vw, 2.2rem);
-    line-height: 1.22;
-    color: var(--green);
-    margin-bottom: 22px;
+.section-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
 }
 
-/* ২. সময়সূচি — নকশি কাঁথার জোড়া লাগানো টুকরো (মাঝে ফাঁক নেই) */
+.section-head-row h2,
+.booking-main h2,
+.chamber-identity h2,
+.faq-lead h2 {
+  font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+  margin-bottom: 8px;
+}
+
+.section-sub {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+}
+
+.section-stitch-accent {
+  flex-shrink: 0;
+  margin-bottom: 6px;
+}
+
+/* =========================================================
+   ৩. সাপ্তাহিক সময়সূচি (কাঁথার জোড়া লাগানো টুকরো, মাঝে ফাঁক নেই)
+   ========================================================= */
 .schedule-section {
-    background-color: var(--white);
+  background-color: var(--cotton);
 }
 
 .week-patchwork {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0;
+  border-top: 2px dashed rgba(11, 74, 60, 0.25);
+  border-bottom: 2px dashed rgba(11, 74, 60, 0.25);
 }
 
 .patch {
-    padding: 12px 6px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    position: relative;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 26px 12px;
+  min-height: 158px;
 }
 
-/* মোবাইলে ওপরের সারিতে ৪টি ছোট (3 cols each), নিচের সারিতে ৩টি বড় (4 cols each) */
+/* বন্ধ ৪ দিন ছোট ও ফ্যাকাশে সুতি কাপড়ের মতো */
 .patch-closed {
-    grid-column: span 3;
-    background-color: #F6F7F5;
-    color: #556B64;
-    min-height: 74px;
-    outline: 1px dashed rgba(11, 74, 60, 0.22);
-    outline-offset: -1px;
+  grid-column: span 1;
+  background-color: #F4ECE0;
+  color: var(--ink-muted);
+  border-right: 1px dashed rgba(11, 74, 60, 0.24);
 }
 
+.patch-closed .patch-day {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.patch-closed .patch-status {
+  font-size: 0.94rem;
+}
+
+/* খোলা ৩ দিন বড় ও রঙিন কাঁথা টুকরো */
 .patch-open {
-    grid-column: span 4;
-    min-height: 112px;
-    padding: 16px 8px;
-    outline: 1.5px dashed rgba(255, 255, 255, 0.45);
-    outline-offset: -4px;
+  grid-column: span 2;
+  padding: 28px 18px;
+}
+
+.patch-open::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+}
+
+.patch-open .patch-day {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.32rem;
+  margin-bottom: 4px;
+}
+
+.patch-open .patch-status {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.patch-open .patch-time {
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .patch-wed {
-    background-color: var(--green);
-    color: var(--white);
+  background-color: var(--green);
+  color: var(--white);
 }
 
 .patch-thu {
-    background-color: var(--red);
-    color: var(--white);
+  background-color: var(--red);
+  color: var(--white);
 }
 
 .patch-fri {
-    background-color: var(--yellow);
-    color: var(--green);
-    outline-color: rgba(11, 74, 60, 0.35);
+  background-color: var(--marigold);
+  color: #133129;
 }
 
-.patch-name {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 1.2;
+.patch-fri::after {
+  border-color: rgba(19, 49, 41, 0.3);
 }
 
-.patch-open .patch-name {
-    font-size: 18px;
-    margin-bottom: 4px;
+/* আজকের দিন চিহ্নিত (বাক্স বা পিল নয় — সুতার লাল ফোঁড় চিহ্ন) */
+.patch.is-today {
+  background-color: #FFFDF8;
 }
 
-.patch-state {
-    font-size: 13px;
-}
+.patch-wed.is-today { background-color: var(--green); }
+.patch-thu.is-today { background-color: var(--red); }
+.patch-fri.is-today { background-color: var(--marigold); }
 
-.patch-open .patch-state {
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.35;
+.patch-closed.is-today .patch-day {
+  color: var(--red);
 }
 
 .patch-today-mark {
-    display: inline-block;
-    margin-top: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    border-bottom: 2px solid var(--red);
-    color: var(--red);
-}
-
-.patch-open.is-today {
-    outline: 3px dashed var(--pink);
-    outline-offset: -5px;
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--red);
+  border-top: 2px solid var(--red);
+  padding-top: 2px;
 }
 
 .patch-open .patch-today-mark {
-    color: var(--white);
-    border-bottom-color: var(--white);
+  color: var(--white);
+  border-top-color: var(--white);
 }
 
 .patch-fri .patch-today-mark {
-    color: var(--green);
-    border-bottom-color: var(--green);
+  color: #133129;
+  border-top-color: #133129;
 }
 
-/* ৩. সেবা — অসমমিত নকশি কাঁথা (পদ্ম, পাতা, মাছ) */
+/* =========================================================
+   ৪. সেবা: অপ্রতিসম নকশি কাঁথার তিনটি ব্লক (পদ্ম, পাতা, মাছ)
+   ========================================================= */
 .services-section {
-    background-color: #FAF9F7;
+  background-color: var(--white);
 }
 
 .kantha-services {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  grid-template-rows: auto auto;
+  gap: 0;
 }
 
 .kantha-block {
-    padding: 28px 22px;
+  position: relative;
+  overflow: hidden;
+  padding: 36px 34px;
+}
+
+.kantha-corner-art {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 190px;
+  height: 190px;
+  opacity: 0.16;
+  pointer-events: none;
 }
 
 .kantha-mothers {
-    background-color: var(--red);
-    color: var(--white);
+  grid-row: 1 / 3;
+  background-color: var(--red);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 40px 36px;
+}
+
+.kantha-mothers .kantha-corner-art {
+  width: 240px;
+  height: 240px;
+  opacity: 0.18;
 }
 
 .kantha-adults {
-    background-color: var(--green-soft);
-    color: var(--green);
+  background-color: var(--cotton-mint);
+  color: var(--green-ink);
 }
 
 .kantha-children {
-    background-color: var(--yellow);
-    color: var(--green);
+  background-color: var(--marigold);
+  color: #133129;
 }
 
 .kantha-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
-.motif-svg {
-    width: 52px;
-    height: 40px;
-    flex-shrink: 0;
+.kantha-motif {
+  flex-shrink: 0;
 }
 
-.kantha-mothers .motif-svg {
-    color: var(--pink);
+.kantha-tag {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-bottom: 2px;
 }
 
-.kantha-head h3 {
-    font-size: 24px;
-    margin-bottom: 0;
+.kantha-block h3 {
+  color: inherit;
+  font-size: 1.65rem;
+  margin: 0;
 }
 
 .kantha-list {
-    margin: 0;
-    padding-left: 20px;
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .kantha-list li {
-    margin-bottom: 6px;
+  position: relative;
+  padding: 10px 0 10px 22px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.28);
 }
 
-/* ৪. আশ্বাস (বড় অক্ষরে, বাক্স ছাড়া) */
+.kantha-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border: 2px solid currentColor;
+}
+
+.kantha-mothers .kantha-list li:last-child,
+.kantha-adults .kantha-list li:last-child,
+.kantha-children .kantha-list li:last-child {
+  border-bottom: 0;
+}
+
+.kantha-adults .kantha-list li {
+  border-bottom-color: rgba(11, 74, 60, 0.18);
+}
+
+.kantha-children .kantha-list li {
+  border-bottom-color: rgba(19, 49, 41, 0.2);
+}
+
+/* =========================================================
+   ৫. আশ্বাস (বাক্স ছাড়া, বড় অক্ষরে)
+   ========================================================= */
 .reassurance-section {
-    background-color: var(--white);
-    padding: 52px 0;
+  background-color: var(--cotton-rose);
+  padding: 64px 0;
+}
+
+.reassurance-inner {
+  max-width: 820px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
 }
 
 .reassurance-text {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: clamp(1.4rem, 4vw, 2.15rem);
-    line-height: 1.45;
-    color: var(--green);
-    max-width: 820px;
-    margin-bottom: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  line-height: 1.48;
+  color: var(--green);
+  margin: 0;
 }
 
-/* ৫. সিরিয়াল */
+/* =========================================================
+   ৬. সিরিয়াল ও আসার সময় সঙ্গে আনবেন
+   ========================================================= */
 .booking-section {
-    background-color: var(--green-soft);
+  background-color: var(--white);
+}
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 52px;
+  align-items: start;
 }
 
 .booking-intro {
-    max-width: 720px;
-    margin-bottom: 24px;
+  margin: 0 0 28px;
+  color: var(--ink-muted);
 }
 
-.booking-intro .section-title {
-    margin-bottom: 8px;
+.inline-call-link {
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.booking-subtitle {
-    color: var(--muted);
-    margin-bottom: 0;
+.serial-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.booking-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 32px;
-    align-items: start;
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.form-field {
-    margin-bottom: 16px;
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
 }
 
-.field-label,
-.form-field label {
-    display: block;
-    font-weight: 600;
-    font-size: 16px;
-    margin-bottom: 6px;
-    color: var(--green);
+.field-label {
+  font-weight: 700;
+  color: var(--green);
+  font-size: 1rem;
 }
 
-.opt-label {
-    font-weight: 400;
-    font-size: 14px;
-    color: var(--muted);
+.req-mark {
+  color: var(--red);
 }
 
 .day-picker {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
 .day-btn {
-    min-height: 54px;
-    padding: 10px 14px;
-    background-color: var(--white);
-    color: var(--green);
-    border: 2px solid transparent;
-    border-radius: 6px;
-    text-align: left;
-    font-size: 17px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  min-height: 62px;
+  padding: 10px 12px;
+  background-color: var(--cotton);
+  color: var(--green);
+  border: 0;
+  border-bottom: 3px solid var(--cotton-deep);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
 }
 
-.day-btn-sub {
-    font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--muted);
+.day-btn:hover {
+  background-color: var(--cotton-mint);
+}
+
+.day-btn-weekday {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.day-btn-date {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
 }
 
 .day-btn.is-selected {
-    background-color: var(--green);
-    color: var(--white);
+  background-color: var(--green);
+  color: var(--white);
+  border-bottom-color: var(--marigold);
 }
 
-.day-btn.is-selected .day-btn-sub {
-    color: var(--pink);
+.day-btn.is-selected .day-btn-date {
+  color: var(--pink);
 }
 
-.form-two {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
+.serial-form input[type="text"],
+.serial-form input[type="tel"],
+.serial-form textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 14px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--ink-dark);
+  background-color: var(--cotton);
+  border: 0;
+  border-bottom: 2px solid rgba(11, 74, 60, 0.28);
+  border-radius: 4px 4px 0 0;
 }
 
-.form-field input,
-.form-field textarea {
-    width: 100%;
-    min-height: 48px;
-    padding: 11px 14px;
-    font-family: var(--font-body);
-    font-size: 17px;
-    color: var(--ink);
-    background-color: var(--white);
-    border: 0;
-    border-bottom: 2px solid #9CB9AF;
-    border-radius: 6px 6px 0 0;
+.serial-form textarea {
+  min-height: 92px;
+  resize: vertical;
 }
 
-.form-field input:focus,
-.form-field textarea:focus {
-    outline: none;
-    border-bottom-color: var(--red);
+.serial-form input:focus,
+.serial-form textarea:focus {
+  outline: none;
+  background-color: var(--cotton-mint);
+  border-bottom-color: var(--green);
 }
 
 .form-feedback {
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    background-color: var(--pink);
-    color: var(--green);
-    font-weight: 600;
-    border-radius: 6px;
+  margin: 0;
+  padding: 12px 14px;
+  background-color: var(--cotton-rose);
+  color: var(--red);
+  font-weight: 600;
+  border-left: 4px solid var(--red);
 }
 
-.form-feedback.is-error {
-    background-color: var(--red);
-    color: var(--white);
+.btn-primary-submit {
+  width: 100%;
+  min-height: 56px;
+  background-color: var(--green);
+  color: var(--white);
+  font-size: 1.125rem;
 }
 
-.btn-submit-full {
-    width: 100%;
+.btn-primary-submit:hover {
+  background-color: #08392E;
 }
 
-.bring-aside {
-    padding-top: 6px;
+/* ডানদিকের চেকলিস্ট প্যানেল */
+.booking-aside {
+  background-color: var(--cotton-mint);
+  padding: 34px 30px;
+  border-left: 4px solid var(--red);
 }
 
-.bring-aside h3 {
-    font-size: 22px;
-    color: var(--green);
-    margin-bottom: 12px;
+.aside-eyebrow {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.booking-aside h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
 }
 
 .bring-list {
-    margin: 0;
-    padding-left: 20px;
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
 }
 
 .bring-list li {
-    margin-bottom: 8px;
+  position: relative;
+  padding: 10px 0 10px 24px;
+  border-bottom: 1px dashed rgba(11, 74, 60, 0.2);
 }
 
-/* ৬. পরিচয় ও ঠিকানা এক অংশে */
+.bring-list li:last-child {
+  border-bottom: 0;
+}
+
+.bring-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.aside-note {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   ৭. পরিচয় ও ঠিকানা এক অংশে
+   ========================================================= */
 .chamber-section {
-    background-color: var(--white);
+  background-color: var(--cotton);
+  border-top: 2px dashed rgba(11, 74, 60, 0.18);
+  border-bottom: 2px dashed rgba(11, 74, 60, 0.18);
 }
 
-.chamber-story {
-    font-size: 19px;
-    color: var(--muted);
-    max-width: 700px;
-    margin-bottom: 18px;
+.chamber-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.chamber-eyebrow,
+.chamber-loc-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.chamber-bio {
+  margin: 0;
+  color: var(--ink-dark);
+  font-size: 1.08rem;
 }
 
 .chamber-address-big {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: clamp(1.3rem, 3.8vw, 1.8rem);
-    line-height: 1.4;
-    color: var(--green);
-    margin-bottom: 22px;
-    max-width: 760px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  line-height: 1.4;
+  color: var(--green);
+  margin: 0 0 24px;
 }
 
 .chamber-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.chamber-photos-wrap {
+  margin-top: 40px;
 }
 
 .chamber-photos-grid {
-    margin-top: 28px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
 }
 
-.chamber-photos-grid img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 6px;
-}
-
-/* ৭. সাধারণ প্রশ্ন */
+/* =========================================================
+   ৮. সাধারণ প্রশ্ন (৩টি বা ফি থাকলে ৪টি)
+   ========================================================= */
 .faq-section {
-    background-color: #FAF9F7;
+  background-color: var(--white);
 }
 
-.faq-wrap {
-    max-width: 820px;
+.faq-split {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 44px;
+  align-items: start;
 }
 
 .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  display: flex;
+  flex-direction: column;
 }
 
 .faq-item {
-    border-bottom: 1px dashed rgba(11, 74, 60, 0.25);
+  border-bottom: 1px dashed rgba(11, 74, 60, 0.25);
+  padding: 18px 0;
+}
+
+.faq-item:first-child {
+  padding-top: 0;
 }
 
 .faq-item summary {
-    min-height: 52px;
-    padding: 14px 0;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 19px;
-    color: var(--green);
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.22rem;
+  color: var(--green);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
 }
 
 .faq-item summary::-webkit-details-marker {
-    display: none;
+  display: none;
 }
 
 .faq-item summary::after {
-    content: "+";
-    font-size: 22px;
-    color: var(--red);
-    margin-left: 12px;
+  content: "+";
+  font-size: 1.45rem;
+  color: var(--red);
+  flex-shrink: 0;
 }
 
 .faq-item[open] summary::after {
-    content: "−";
+  content: "−";
 }
 
-.faq-ans {
-    padding-bottom: 16px;
-    color: var(--muted);
-    margin-bottom: 0;
+.faq-item p {
+  margin: 10px 0 0;
+  color: var(--ink-muted);
 }
 
-/* ফুটার */
+.faq-item a {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* =========================================================
+   ৯. ফুটার
+   ========================================================= */
 .site-footer {
-    background-color: var(--green);
-    color: var(--white);
-    padding: 28px 0;
-    text-align: center;
+  background-color: var(--green);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0 0 44px;
 }
 
-.footer-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+.kantha-selvedge-footer {
+  margin-bottom: 34px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed rgba(247, 201, 207, 0.3);
+  margin-bottom: 20px;
+}
+
+.footer-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 4px;
 }
 
 .footer-bmdc {
-    font-weight: 700;
-    margin-bottom: 0;
+  margin: 0;
+  color: var(--marigold);
+  font-weight: 600;
+}
+
+.footer-hours {
+  margin: 0;
+  color: var(--pink);
 }
 
 .footer-disclaimer {
-    font-size: 15px;
-    color: var(--pink);
-    margin-bottom: 0;
+  margin: 0 0 18px;
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .footer-credit {
-    font-size: 14px;
-    opacity: 0.85;
-    margin-bottom: 0;
+  color: var(--pink);
 }
 
-/* মোবাইলে নিচে স্থির বার */
+/* =========================================================
+   ১০. মোবাইলে নিচে স্থির বার
+   ========================================================= */
 .mobile-sticky-bar {
+  display: none;
+}
+
+/* =========================================================
+   রেসপন্সিভ ব্রেকপয়েন্ট (Tablet 960px ও Mobile 768px / 360px)
+   ========================================================= */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .hero-portrait-wrap {
+    order: -1;
+  }
+
+  .week-patchwork {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .patch-closed {
+    grid-column: span 3;
+    min-height: 112px;
+    padding: 18px 8px;
+    border-bottom: 1px dashed rgba(11, 74, 60, 0.24);
+  }
+
+  .patch-closed:nth-child(4) {
+    border-right: 0;
+  }
+
+  .patch-open {
+    grid-column: span 4;
+    min-height: 138px;
+    padding: 20px 10px;
+  }
+
+  .kantha-services {
+    grid-template-columns: 1fr;
+  }
+
+  .kantha-mothers {
+    grid-row: auto;
+  }
+
+  .booking-layout,
+  .chamber-grid,
+  .faq-split {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 64px;
+  }
+
+  .site-nav,
+  .header-call,
+  .brand-sub {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding: 18px 0 28px;
+  }
+
+  .hero-grid {
+    gap: 12px;
+  }
+
+  .hoop-stage {
+    width: 234px;
+    height: 252px;
+  }
+
+  .hero-copy h1 {
+    font-size: 1.95rem;
+    margin-bottom: 6px;
+  }
+
+  .hero-lead {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+
+  .hero-role {
+    font-size: 1.02rem;
+    margin-bottom: 4px;
+  }
+
+  .hero-qual {
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+  }
+
+  .hero-cta-row {
+    margin-bottom: 12px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-head-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .form-row-two,
+  .day-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .kantha-block {
+    padding: 28px 22px;
+  }
+
+  .patch-open .patch-day {
+    font-size: 1.08rem;
+  }
+
+  .patch-open .patch-time {
+    font-size: 0.9rem;
+  }
+
+  .booking-aside {
+    padding: 26px 22px;
+  }
+
+  .mobile-sticky-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 45;
+    z-index: 60;
     display: grid;
     grid-template-columns: 1fr 1fr;
-}
+    border-top: 2px solid var(--marigold);
+  }
 
-.sticky-btn {
-    min-height: 48px;
+  .sticky-btn {
+    min-height: 54px;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     text-decoration: none;
-    font-size: 17px;
-}
+    font-weight: 700;
+    font-size: 1rem;
+  }
 
-.sticky-red {
+  .sticky-call {
     background-color: var(--red);
     color: var(--white);
+  }
+
+  .sticky-wa {
+    background-color: var(--green);
+    color: var(--white);
+  }
 }
 
-.sticky-green {
-    background-color: var(--yellow);
-    color: var(--green);
+@media (max-width: 400px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .demo-bar-inner {
+    font-size: 0.84rem;
+    gap: 6px 12px;
+  }
+
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-cta-row .btn {
+    padding: 12px 10px;
+    font-size: 1rem;
+  }
+
+  .patch-closed .patch-day {
+    font-size: 0.98rem;
+  }
+
+  .patch-open {
+    padding: 18px 6px;
+  }
+
+  .patch-open .patch-day {
+    font-size: 1rem;
+  }
+
+  .patch-open .patch-time {
+    font-size: 0.84rem;
+  }
 }
 
-/* আলাদা ড্যাশবোর্ড পাতা (dashboard.html) */
-.dash-page {
-    background-color: #FAF9F7;
-    padding-bottom: 32px;
-}
-
-.dash-main {
-    padding: 32px 0;
-}
-
-.dash-topbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 24px;
-}
-
-.dash-title {
-    margin-bottom: 4px;
-    color: var(--green);
-}
-
-.dash-sub {
-    color: var(--muted);
-    margin-bottom: 0;
-}
-
-.dash-table-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.dash-empty {
-    padding: 24px;
-    background-color: var(--white);
-    color: var(--muted);
-}
-
-.dash-row {
-    background-color: var(--white);
-    padding: 18px 20px;
-    border-left: 4px solid var(--green);
-}
-
-.dash-row-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-}
-
-.dash-row p {
-    margin-bottom: 2px;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-/* ট্যাবলেট ও ডেস্কটপ */
-@media (min-width: 640px) {
-    .form-two {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .day-picker {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .day-btn {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 2px;
-    }
-}
-
-@media (min-width: 768px) {
-    body {
-        padding-bottom: 0;
-    }
-
-    .mobile-sticky-bar {
-        display: none;
-    }
-
-    .header-call-link {
-        display: inline-flex;
-    }
-
-    .hero-section {
-        padding: 40px 0 48px;
-    }
-
-    .hero-grid {
-        grid-template-columns: 1.35fr 0.9fr;
-        gap: 36px;
-    }
-
-    .hero-visual {
-        order: 2;
-    }
-
-    .hero-content {
-        order: 1;
-        text-align: left;
-    }
-
-    .hoop-stage {
-        width: 300px;
-        height: 346px;
-    }
-
-    .hero-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-    }
-
-    .hero-buttons .btn {
-        min-width: 170px;
-    }
-
-    /* ৭ দিন এক সারিতে (বন্ধ ৪টি ছোট, খোলা ৩টি বড়) */
-    .week-patchwork {
-        grid-template-columns: 0.72fr 0.72fr 0.72fr 0.72fr 1.38fr 1.38fr 1.38fr;
-    }
-
-    .patch-closed,
-    .patch-open {
-        grid-column: auto;
-        min-height: 126px;
-    }
-
-    .kantha-services {
-        grid-template-columns: 1.15fr 1fr;
-        grid-template-rows: auto auto;
-    }
-
-    .kantha-mothers {
-        grid-row: 1 / span 2;
-        padding: 36px 32px;
-    }
-
-    .kantha-adults,
-    .kantha-children {
-        padding: 28px 28px;
-    }
-
-    .booking-grid {
-        grid-template-columns: 1.4fr 0.75fr;
-        gap: 44px;
-    }
-}
-
-@media (min-width: 960px) {
-    .main-nav {
-        display: flex;
-    }
-
-    .menu-toggle,
-    .mobile-nav {
-        display: none !important;
-    }
-}
-
+/* =========================================================
+   অ্যানিমেশন কমানোর নিয়ম (prefers-reduced-motion)
+   ========================================================= */
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-    .hoop-ring-outer {
-        animation: none;
-        stroke-dashoffset: 0;
-    }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hoop-ring-anim {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }
