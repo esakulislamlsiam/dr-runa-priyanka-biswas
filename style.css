@@ -302,6 +302,13 @@ img {
     flex-shrink: 0;
 }
 
+.hero-family-note {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+}
+
 .hero-title {
     font-weight: 800;
     font-size: clamp(1.85rem, 5vw, 2.75rem);
